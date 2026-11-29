@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services & Pricing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Services Section */
+    #services {
+      padding: 70px 20px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header span.tag {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #0284c7;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      color: #0c4a6e;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: #475569;
+      font-size: 1.05rem;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-bottom: 65px;
+    }
+
+    .plan-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
+      border: 2px solid #bae6fd;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 38px rgba(2, 132, 199, 0.16);
+      border-color: #38bdf8;
+    }
+
+    /* Highlighted Combo Card */
+    .plan-card.popular {
+      border-color: #0284c7;
+      background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 40%);
+      box-shadow: 0 14px 35px rgba(2, 132, 199, 0.15);
+    }
+
+    .badge {
+      position: absolute;
+      top: -14px;
+      right: 22px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .badge.trial {
+      background: #0ea5e9;
+    }
+
+    .plan-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 6px;
+    }
+
+    .plan-subtitle {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .price-box {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e0f2fe;
+    }
+
+    .price {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .price-note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #0284c7;
+      font-weight: 600;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .features li {
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .features li::before {
+      content: "✔";
+      color: #0284c7;
+      background: #e0f2fe;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 13px 20px;
+      border: 2px solid #0284c7;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f0f9ff;
+      color: #0284c7;
+      transition: all 0.25s ease;
+    }
+
+    .btn-select:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .plan-card.popular .btn-select {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .plan-card.popular .btn-select:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+    }
+
+    /* Lead / Contact Form Section */
+    .contact-form-wrapper {
+      background: #ffffff;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 42px 34px;
+      border-radius: 20px;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 14px 35px rgba(2, 132, 199, 0.1);
+    }
+
+    .contact-form-wrapper h3 {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #0c4a6e;
+      margin-bottom: 8px;
+    }
+
+    .contact-form-wrapper p.subtitle {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    /* Direct Contact Strip */
+    .direct-contact {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 14px;
+      background: #f0f9ff;
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+    }
+
+    .direct-contact a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-call {
+      background: #ffffff;
+      color: #0284c7;
+      border: 1px solid #7dd3fc;
+    }
+
+    .btn-call:hover {
+      background: #e0f2fe;
+    }
+
+    .btn-whatsapp {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #0369a1;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #bae6fd;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <section id="services">
+    <div class="section-header">
+      <span class="tag">Plans & Pricing</span>
+      <h2>Our Service Plans</h2>
+      <p>Apne business ke hisab se best plan chunein aur aaj hi shuruat karein</p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="pricing-grid">
+      
+      <!-- Plan 1: 1st Month Trial -->
+      <div class="plan-card">
+        <span class="badge trial">1st Month Trial</span>
+        <div>
+          <h3 class="plan-title">Starter Trial Plan</h3>
+          <p class="plan-subtitle">Naye clients ke liye special 1st month trial offer</p>
+          <div class="price-box">
+            <div class="price">₹7,000 <span>/ 1st month</span></div>
+            <span class="price-note">*2nd month se ₹15,000/month lagu hoga</span>
+          </div>
+          <ul class="features">
+            <li>1st Month Special Trial Price (₹7,000)</li>
+            <li>Complete Service Setup & Support</li>
+            <li>2nd Month se ₹15,000 / month</li>
+            <li>No Long-Term Lock-in</li>
+          </ul>
+        </div>
+        <button class="btn-select" onclick="selectPlan('1st Month Trial (₹7,000)')">Start Trial Now</button>
+      </div>
+
+      <!-- Plan 2: 3-Month Combo Plan (Best Value) -->
+      <div class="plan-card popular">
+        <span class="badge">Best Value • Save ₹9,000</span>
+        <div>
+          <h3 class="plan-title">3-Month Combo Plan</h3>
+          <p class="plan-subtitle">Best results aur maximum savings ke liye</p>
+          <div class="price-box">
+            <div class="price">₹12,000 <span>/ month</span></div>
+            <span class="price-note">3 Months Combo (Total ₹36,000)</span>
+          </div>
+          <ul class="features">
+            <li>Flat ₹12,000/month (₹3,000/mo ki bachat)</li>
+            <li>3 Months Continuous Growth & Strategy</li>
+            <li>Priority Support & Dedicated Assistance</li>
+            <li>Complete Reporting & Optimization</li>
+          </ul>
+        </div>
+        <button class="btn-select" onclick="selectPlan('3-Month Combo Plan (₹12,000/mo)')">Choose Combo Plan</button>
+      </div>
+
+      <!-- Plan 3: Regular Monthly Plan -->
+      <div class="plan-card">
+        <div>
+          <h3 class="plan-title">Standard Monthly Plan</h3>
+          <p class="plan-subtitle">Regular monthly service (2nd month onwards)</p>
+          <div class="price-box">
+            <div class="price">₹15,000 <span>/ month</span></div>
+            <span class="price-note">Standard Monthly Billing</span>
+          </div>
+          <ul class="features">
+            <li>Full Access to All Core Services</li>
+            <li>Regular Performance Tracking</li>
+            <li>Dedicated Support</li>
+            <li>Flexible Monthly Renewal</li>
+          </ul>
+        </div>
+        <button class="btn-select" onclick="selectPlan('Standard Monthly Plan (₹15,000/mo)')">Select Monthly Plan</button>
+      </div>
+
+    </div>
+
+    <!-- Lead Capture / Contact Form -->
+    <div class="contact-form-wrapper" id="inquiry-form">
+      <h3>Get Started — Apni Details Bharein</h3>
+      <p class="subtitle">Apna naam aur contact details share karein, hum jald hi aapse sampark karenge.</p>
+
+      <!-- Direct Call & WhatsApp Buttons -->
+      <div class="direct-contact">
+        <a href="tel:+917800078551" class="btn-call">📞 Call: +91 7800078551</a>
+        <a href="https://wa.me/917800078551?text=Hi%2C%20mujhe%20aapki%20services%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Karein</a>
+      </div>
+
+      <!-- Form connected directly to ry62661860@gmail.com -->
+      <form id="leadForm" action="https://formsubmit.co/ry62661860@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Service Inquiry from Website!">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-group">
+          <label for="name">Full Name (Aapka Naam) *</label>
+          <input type="text" id="name" name="name" placeholder="Apna poora naam likhein" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="example@gmail.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="selectedPlan">Select Plan (Kaunsa Plan Chahiye?) *</label>
+          <select id="selectedPlan" name="plan" required>
+            <option value="1st Month Trial (₹7,000)">1st Month Trial — ₹7,000 (2nd month se ₹15,000)</option>
+            <option value="3-Month Combo Plan (₹12,000/mo)" selected>3-Month Combo Plan — ₹12,000 / month</option>
+            <option value="Standard Monthly Plan (₹15,000/mo)">Standard Monthly Plan — ₹15,000 / month</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message / Requirement (Optional)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Apne business ya requirement ke baare mein batayein..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Details</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    function selectPlan(planName) {
+      const selectBox = document.getElementById('selectedPlan');
+      selectBox.value = planName;
+      document.getElementById('inquiry-form').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
